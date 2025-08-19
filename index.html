@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <div id="terms-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="close-modal">&times;</span>
+    <h2>Terms & Conditions</h2>
+    <p>
+      By downloading this song, you agree that it is for personal use only.  
+      Redistribution, resale, or public use without permission is prohibited.  
+      © 2025 Yesiri. All rights reserved.
+    </p>
+  </div>
+</div>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Midnight Echo</title>
+  <meta name="description" content="Play the song 'Birds Of A Feather' from the album 'Rise in the Lights'." />
+  <style>
+    .modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #222;
+  padding: 20px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 600px;
+  color: #ddd;
+  text-align: left;
+}
+.close {
+  float: right;
+  font-size: 1.5em;
+  cursor: pointer;
+  color: #ff4081;
+}
+
+    :root {
+      --purple: #6a00ff;
+      --deep: #2b0a3d;
+      --black: #000000;
+      --accent: #b388ff;
+      .btn {
+  display: inline-block;
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 25px;
+  background: #b940ff;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #c01ee9;
+  transform: scale(1.05);
+}
+ 
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans";
+      color: #f5f3ff;
+      /* Purple & black layered background */
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(106,0,255,.25), transparent 60%),
+        radial-gradient(1000px 600px at 80% 90%, rgba(106,0,255,.25), transparent 60%),
+        linear-gradient(135deg, var(--deep) 0%, var(--black) 60%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(720px, 100%);
+      background: rgba(10, 10, 20, 0.6);
+      border: 1px solid rgba(179, 136, 255, 0.22);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.55), 0 0 60px rgba(106,0,255,.35) inset;
+      backdrop-filter: saturate(120%) blur(8px);
+    }
+
+    .album {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .album img {
+      width: 240px;
+      max-width: 45vw;
+      border-radius: 16px;
+      border: 1px solid rgba(179, 136, 255, 0.33);
+      box-shadow: 0 10px 25px rgba(0,0,0,.45);
+    }
+
+    .meta { flex: 1; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid rgba(179, 136, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(106, 0, 255, 0.15);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      letter-spacing: 0.4px;
+    }
+
+    p { margin: 0 0 12px; opacity: 0.9; }
+
+    audio { width: 100%; margin-top: 10px; }
+
+    footer { margin-top: 16px; font-size: 0.85rem; opacity: 0.85; }
+
+    @media (max-width: 640px) {
+      .album { flex-direction: column; text-align: center; }
+      .album img { width: 78vw; }
+    }
+  </style>
+
+</head>
+<body>
+  <a href="BIRDS OF A FEATHER - Billie Eilish (1).mp3" download class="btn">⬇ Download Song</a>
+  <main class="card">
+    <div class="album">
+      <!-- Put your album cover image file in the SAME folder as this HTML file.
+           Rename your image to: rise-in-the-lights-cover.jpg
+           Or update the src below to match your actual file name. -->
+      <img src="Rise-in-the-light-album-cover.png" alt="Rise in the Lights — album cover" />
+
+      <div class="meta">
+        <span class="tag">Rise in the Lights</span>
+        <h1>Welcome to Midnight Echo- A place of music and creativity"</h1>
+        <p>Press play to listen to the track.</p>
+
+        <!-- Put your audio file in the SAME folder and name it: i-believe-it.mp3
+             Or update the src below to match your actual file name.
+             Note: Browsers often block autoplay; use the controls to play. -->
+        <audio controls>
+          <source src="BIRDS OF A FEATHER - Billie Eilish (1).mp3" type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 YESIRI OLIANA — All rights reserved.
+    </footer>
+  </main>
+  <footer> 
+    <p> 
+    <a href="#" id="terms-link">Terms & Conditions</a>
+  </p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
