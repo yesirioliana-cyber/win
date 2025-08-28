@@ -1,193 +1,417 @@
 <!DOCTYPE html>
-git remote add origin https://github.com/yesirioliana-cyber/index.html.git
-git branch -M main
-git push -u origin main
-<head>
-  </style>
-</head>
-<body>
-  </div>
-</body>
-</html>
 <html lang="en">
-  <div id="terms-modal" class="modal">
-  <div class="modal-content">
-    <span class="close" id="close-modal">&times;</span>
-    <h2>Terms & Conditions</h2>
-    <p>
-      By downloading this song, you agree that it is for personal use only.  
-      Redistribution, resale, or public use without permission is prohibited.  
-      © 2025 Yesiri. All rights reserved.
-    </p>
-  </div>
-</div>
-
-<head>
-  <meta charset="utf-8" />
+YGG<head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Midnight Echo</title>
-  <meta name="description" content="Play the song 'Birds Of A Feather' from the album 'Rise in the Lights'." />
+  <title>UNPLUGGED UNIVERSE</title>
+  <meta name="description" content="Official website for the upcoming album release. Listen to tracks, browse tours, and meet our sponsors."/>
   <style>
-    .modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.7);
-  justify-content: center;
-  align-items: center;
-}
-.modal-content {
-  background: #222;
-  padding: 20px;
-  border-radius: 15px;
-  width: 80%;
-  max-width: 600px;
-  color: #ddd;
-  text-align: left;
-}
-.close {
-  float: right;
-  font-size: 1.5em;
-  cursor: pointer;
-  color: #ff4081;
-}
-
-    :root {
-      --purple: #6a00ff;
-      --deep: #2b0a3d;
-      --black: #000000;
-      --accent: #b388ff;
-      .btn {
-  display: inline-block;
-  padding: 12px 25px;
-  margin: 10px;
-  border-radius: 25px;
-  background: #b940ff;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
-}
-.btn:hover {
-  background: #c01ee9;
-  transform: scale(1.05);
-}
- 
+    :root{
+      --bg: #1a0826;          /* deep purple */
+      --bg-2: #2a0c3e;        /* secondary purple */
+      --accent: #a855f7;      /* vivid purple */
+      --accent-2:#c084fc;     /* light purple */
+      --text: #f8f7fb;        /* near-white */
+      --muted: #c3b8d8;       /* muted text */
+      --card: #251034;        /* card purple */
+      --border:#3b1a59;       /* border purple */
+      --success:#22c55e;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
     }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans";
-      color: #f5f3ff;
-      /* Purple & black layered background */
+
+    /* Global Reset */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
       background:
-        radial-gradient(1200px 800px at 20% 10%, rgba(106,0,255,.25), transparent 60%),
-        radial-gradient(1000px 600px at 80% 90%, rgba(106,0,255,.25), transparent 60%),
-        linear-gradient(135deg, var(--deep) 0%, var(--black) 60%);
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+        radial-gradient(1200px 800px at 10% -10%, #3b1361 0%, transparent 55%),
+        radial-gradient(1200px 800px at 90% 10%, #4b197a 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      background-attachment: fixed;
+      line-height:1.55;
     }
 
-    .card {
-      width: min(720px, 100%);
-      background: rgba(10, 10, 20, 0.6);
-      border: 1px solid rgba(179, 136, 255, 0.22);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.55), 0 0 60px rgba(106,0,255,.35) inset;
-      backdrop-filter: saturate(120%) blur(8px);
+    a{color:var(--accent); text-decoration:none}
+    a:hover{color:var(--accent-2)}
+    img{max-width:100%; display:block}
+
+    /* Header / Nav */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in oklab, var(--bg-2) 65%, transparent);
+      border-bottom:1px solid var(--border);
+    }
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.5px}
+    .brand .dot{width:12px; height:12px; border-radius:50%; background:linear-gradient(45deg,var(--accent),var(--accent-2)); box-shadow:0 0 0 4px rgba(168,85,247,.15)}
+    .menu{display:flex; gap:16px; flex-wrap:wrap}
+    .menu a{
+      padding:8px 12px; border-radius:999px; border:1px solid transparent; color:var(--text);
+    }
+    .menu a:hover,.menu a.active{border-color:var(--border); background:rgba(255,255,255,.03)}
+
+    /* Hero */
+    .hero{display:grid; gap:28px; align-items:center; grid-template-columns:1.3fr .9fr; padding:42px 0 26px}
+    .hero h1{font-size:clamp(28px, 3.2vw, 44px); margin:0}
+    .hero p{color:var(--muted); margin:8px 0 0}
+    .cta{display:flex; gap:12px; margin-top:18px}
+    .btn{padding:12px 16px; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:14px; box-shadow:var(--shadow); cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); border-color:transparent}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Slider */
+    .slider{position:relative; overflow:hidden; border-radius:16px; border:1px solid var(--border); background:#160825}
+    .slides{display:flex; transition:transform .8s ease; will-change:transform}
+    .slide{min-width:100%; aspect-ratio:16/9; position:relative}
+    .slide img{width:100%; height:100%; object-fit:cover; filter:contrast(1.05) saturate(1.05)}
+    .slide .caption{position:absolute; inset:auto 12px 12px 12px; background:linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.55)); padding:16px; border-radius:12px; font-weight:600}
+    .slider .dots{position:absolute; inset:auto 0 8px 0; display:flex; justify-content:center; gap:8px}
+    .dot{width:8px; height:8px; border-radius:50%; background:#ffffff40}
+    .dot.active{background:#fff}
+
+    /* Sections */
+    section{padding:48px 0; border-top:1px solid var(--border)}
+    h2{font-size:clamp(22px,2.2vw,30px); margin:0 0 16px}
+
+    .cards{display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(240px,1fr))}
+    .card{background:color-mix(in oklab, var(--card) 92%, #000 8%); border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:var(--shadow)}
+    .card .body{padding:16px}
+    .badge{display:inline-block; border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:12px; color:var(--muted)}
+
+    /* Music */
+    .album{display:grid; grid-template-columns:120px 1fr; gap:14px; align-items:center}
+    .tracklist{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px}
+    .track{
+      display:grid; grid-template-columns: 1.5fr auto; align-items:center; gap:12px;
+      padding:10px; border:1px solid var(--border); border-radius:12px; background:rgba(255,255,255,.02)
+    }
+    audio{width:240px; max-width:100%}
+
+    /* Tours */
+    .table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:16px; box-shadow:var(--shadow)}
+    .table th,.table td{padding:14px; text-align:left; border-bottom:1px solid var(--border)}
+    .table thead th{background:var(--card)}
+    .pill{padding:6px 10px; border-radius:999px; background:#ffffff1a; border:1px solid var(--border)}
+
+    /* Sponsors */
+    .sponsors{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px}
+    .sponsor{
+      display:grid; place-items:center; height:84px; border:1px dashed var(--border); border-radius:14px; background:rgba(255,255,255,.02)
     }
 
-    .album {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-    }
+    /* Footer */
+    footer{padding:28px 0 60px; color:var(--muted)}
 
-    .album img {
-      width: 240px;
-      max-width: 45vw;
-      border-radius: 16px;
-      border: 1px solid rgba(179, 136, 255, 0.33);
-      box-shadow: 0 10px 25px rgba(0,0,0,.45);
-    }
-
-    .meta { flex: 1; }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.85rem;
-      padding: 0.25rem 0.6rem;
-      border: 1px solid rgba(179, 136, 255, 0.35);
-      border-radius: 999px;
-      background: rgba(106, 0, 255, 0.15);
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.35rem, 2.8vw, 2rem);
-      letter-spacing: 0.4px;
-    }
-
-    p { margin: 0 0 12px; opacity: 0.9; }
-
-    audio { width: 100%; margin-top: 10px; }
-
-    footer { margin-top: 16px; font-size: 0.85rem; opacity: 0.85; }
-
-    @media (max-width: 640px) {
-      .album { flex-direction: column; text-align: center; }
-      .album img { width: 78vw; }
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr;}
     }
   </style>
-
 </head>
 <body>
-  <a href="BIRDS OF A FEATHER - Billie Eilish (1).mp3" download class="btn">⬇ Download Song</a>
-  <main class="card">
-    <div class="album">
-      <!-- Put your album cover image file in the SAME folder as this HTML file.
-           Rename your image to: rise-in-the-lights-cover.jpg
-           Or update the src below to match your actual file name. -->
-      <img src="Rise-in-the-light-album-cover.png" alt="Rise in the Lights — album cover" />
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot" aria-hidden="true"></span> <span>Artist • New Album</span></div>
+      <nav class="menu" aria-label="Primary">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About/a>
+       <a href="#music">Music</a>
+        <a href="#tours">Tours</a>
+        <a href="#sponsors">Sponsors</a> 
+      </nav>
+    </div>
+  </header>
 
-      <div class="meta">
-        <span class="tag">Rise in the Lights</span>
-        <h1>Welcome to Midnight Echo- A place of music and creativity"</h1>
-        <p>Press play to listen to the track.</p>
+  <!-- HOME / HERO -->
+  <main id="home" class="container">
+    <section class="hero" aria-label="Hero">
+      <div>
+        <h1>New Album: <span style="color:var(--accent-2)">Midnight Echo</span></h1>
+        <p>Official website for the upcoming release. Stream the first singles, browse tour dates, and meet the team behind the sound.</p>
+        <div class="cta">
+          <a class="btn primary" href="#music">Listen Now</a>
+          <a class="btn" href="#tours">View Tours</a>
+        </div>
+      </div>
 
-        <!-- Put your audio file in the SAME folder and name it: i-believe-it.mp3
-             Or update the src below to match your actual file name.
-             Note: Browsers often block autoplay; use the controls to play. -->
-        <audio controls>
-          <source src="BIRDS OF A FEATHER - Billie Eilish (1).mp3" type="audio/mpeg" />
-          Your browser does not support the audio element.
-        </audio>
+      <!-- Image Slider (replace src paths with your images in /assets) -->
+      <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Featured images">
+        <div class="slides">
+          <figure class="slide">
+            <img src="studio-session (2).png" alt="Studio session with neon purple lights"/>
+            <figcaption class="caption">Studio Nights • Track: Starlight</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="live performance-session.png" alt="Live performance on stage"/>
+            <figcaption class="caption">Live on Tour • City Lights</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="Rise-in-the-light-album-cover.png" alt="Close-up of a vinyl record"/>
+            <figcaption class="caption">Limited Vinyl • Midnight Echo</figcaption>
+          </figure>
+        </div>
+        <div class="dots" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About the Artist</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="female singer.png" alt="Portrait of the musician"/>
+          <div class="body">
+            <span class="badge">YESIRI OLIANA • Producer</span>
+            <p>Blending alt‑R&B and synthwave, the artist crafts late‑night anthems soaked in purple neon. The new era, <em>Midnight Echo</em>, expands the sound with cinematic drums and analog warmth.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3 style="margin:0 0 6px">The Album</h3>
+            <p>Recorded between Lagos, London, Berlin, Luxembourg, Paris, and more this record captures movement and momentum—restless city energy, long-haul flights, and quiet 3am studios.</p>
+            <ul>
+              <li><strong>Release Window:</strong> Q4 2025</li>
+              <li><strong>Formats:</strong> Digital, CD, Limited Vinyl</li>
+              <li><strong>Label:</strong> Indie / Self‑released</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3 style="margin:0 0 6px">Join the Community</h3>
+            <p>Get first access to presale codes, merch drops, and exclusive stems.</p>
+            <form onsubmit="event.preventDefault(); alert('Thanks! Check your email for confirmation.');">
+              <label>Email<br/>
+                <input required type="email" placeholder="you@example.com" style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text)">
+              </label>
+              <button class="btn primary" style="margin-top:10px">Subscribe</button>
+            </form>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MUSIC / TRACKS -->
+    <section id="music" aria-labelledby="music-title">
+      <h2 id="music-title">Music</h2>
+      <div class="cards">
+        <!-- Album 1 -->
+        <article class="card">
+          <div class="body">
+            <div class="album">
+              <img src="midnight echo.png" alt="Midnight Echo album cover" style="border-radius:12px"/>
+              <div>
+                <h3 style="margin:0">Midnight Echo (Album)</h3>
+                <p class="badge">Upcoming • 12 tracks</p>
+              </div>
+            </div>
+            <ul class="tracklist" style="margin-top:12px">
+              <li class="track">
+                <span>01 — Crimson Dreams</span>
+                <!-- Replace src with your MP3 file path, e.g. assets/audio/starlight.mp3 -->
+                <assets/audio/="none">
+                  <source src="" type="" />
+                </audio>
+              </li>
+              <li class="track">
+                <span>02 — Rise In The Lights</span>
+                <audio controls preload="none">
+                  <source src="LUNA BALA (Slowed) (1).mp3" type="audio/mpeg" />
+                </audio>
+              </li>
+              <li class="track">
+                <span>03 — Static Dreams</span>
+                <audio controls preload="none">
+                  <source src="AJR - World's Smallest Violin.mp3" type="audio/mpeg" />
+                </audio>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- EP -->
+        <article class="card">
+          <div class="body">
+            <div class="album">
+              <img src="NEON DRIFT.png" alt="Neon Drift EP cover" style="border-radius:12px"/>
+              <div>
+                <h3 style="margin:0">Neon Drift (EP)</h3>
+                <p class="badge">Out Now • 5 tracks</p>
+              </div>
+            </div>
+            <ul class="tracklist" style="margin-top:12px">
+              <li class="track">
+                <span>01 — Pulse</span>
+                <audio controls preload="none">
+                  <source src="Masked Wolf - Astronaut In The Ocean.mp3" type="audio/mpeg" />
+                </audio>
+            </li>
+              <li class="track">
+                <span>02 — Night Walk</span>
+                <audio controls preload="none">
+                  <source src="Christina Perri - A Thousand Years (Lyrics)_256k.mp3" type="audio/mpeg" />
+                </audio>
+              </li>
+              <li class="track">
+                <span>03 — Violet Skies</span>
+                <audio controls preload="none">
+                  <source src="Aya Nakamura - Copines.mp3" type="audio/mpeg" />
+                </audio>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Singles -->
+        <article class="card">
+          <div class="body">
+            <h3 style="margin:0 0 6px">Singles</h3>
+            <p class="badge">Latest drops</p>
+            <ul class="tracklist" style="margin-top:12px">
+              <li class="track">
+                <span>Afterglow (Single)</span>
+                <audio controls preload="none">
+                  <source src="Billie Ellish, Khaild- Lovely.mp3" type="audio/mpeg" />
+                </audio>
+              </li>
+              <li class="track">
+                <span>Echoes (Single)</span>
+                <audio controls preload="none">
+                  <source src="BIRDS OF A FEATHER - Billie Eilish (1) (1).mp3" type="audio/mpeg" />
+                </audio>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOURS -->
+    <section id="tours" aria-labelledby="tours-title">
+      <h2 id="tours-title">Tours</h2>
+      <div class="card">
+        <div class="body">
+          <table class="table" role="table" aria-label="Tour dates">
+            <thead>
+              <tr><th>Date</th><th>City</th><th>Venue</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Oct 12, 2025</td>
+                <td>Lagos, NG</td>
+                <td>Terra Courtyard</td>
+                <td><span class="pill">Presale</span></td>
+                <td><a class="btn primary" href="#">Get Tickets</a></td>
+              </tr>
+              <tr>
+                <td>Oct 24, 2025</td>
+                <td>Accra, GH</td>
+                <td>Black Star Square</td>
+                <td><span class="pill">On Sale</span></td>
+                <td><a class="btn" href="#">Get Tickets</a></td>
+              </tr>
+              <tr>
+                <td>Nov 08, 2025</td>
+                <td>London, UK</td>
+                <td>Electric Brixton</td>
+                <td><span class="pill">Low Stock</span></td>
+                <td><a class="btn" href="#">Get Tickets</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPONSORS -->
+    <section id="sponsors" aria-labelledby="sponsors-title">
+      <h2 id="sponsors-title">Sponsors & Partners</h2>
+      <div class="sponsors">
+        <div class="sponsor">PurpleWave Audio</div>
+        <div class="sponsor">Nocturne Drinks</div>
+        <div class="sponsor">CityLights Studios</div>
+        <div class="sponsor">EchoWear</div>
+        <div class="sponsor">Coca Cola</div>
+        <div class="sponsor">SoundCloud</div>
+        <div class="sponsor">YouTube Music</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <p>© <span id="year"></span> Artist. All rights reserved.</p>
+        <p>
+          <a href="#about">About</a> •
+          <a href="#tours">Tours</a> •
+          <a href="#">Privacy</a> •
+          <a href="#">Terms</a>
+        </p>
       </div>
     </div>
+  </footer>
 
-    <footer>
-      © 2025 YESIRI OLIANA — All rights reserved.
-    </footer>
-  </main>
-  <footer> 
-    <p> 
-    <a href="#" id="terms-link">Terms & Conditions</a>
-  </p>
-</footer>
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Smooth scroll & active links
+    const links = document.querySelectorAll('.menu a');
+    links.forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href && href.startsWith('#')){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth'});
+          links.forEach(l=>l.classList.remove('active'));
+          a.classList.add('active');
+        }
+      });
+    });
+
+    // Simple carousel
+    const slider = document.getElementById('slider');
+    const slides = slider.querySelector('.slides');
+    const dots = slider.querySelectorAll('.dot');
+    const total = slides.children.length;
+    let index = 0;
+
+    function go(i){
+      index = (i + total) % total;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((d,di)=>d.classList.toggle('active', di===index));
+    }
+
+    dots.forEach((d,i)=> d.addEventListener('click', ()=>go(i)));
+
+    let timer = setInterval(()=> go(index+1), 4500);
+    slider.addEventListener('mouseenter', ()=> clearInterval(timer));
+    slider.addEventListener('mouseleave', ()=> timer = setInterval(()=> go(index+1), 4500));
+    go(0);
+  </script>
+  <iframe 
+  src="https://yesiri.app.n8n.cloud/workflow/oECw3BdYPQ0UGfu8/207c6d" 
+  width="600px" 
+  height="600px" 
+  style="border:none; border-radius:12px;">
+</iframe>
 </body>
 </html>
 
-
-
-
-
+            
+          
